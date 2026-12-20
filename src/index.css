@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-bricolage-grotesque: "Bricolage Grotesque", sans-serif;
+
   --color-neutral-900: hsl(243, 96%, 9%);
   --color-neutral-800: hsl(243, 27%, 20%);
   --color-neutral-700: hsl(243, 23%, 24%);
