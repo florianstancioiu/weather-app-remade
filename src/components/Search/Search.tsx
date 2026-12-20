@@ -4,7 +4,7 @@ const Search = () => {
   return (
     <div>
       <input type="text" name="search" />
-      <Button />
+      <Button title="Search" />
     </div>
   );
 };
