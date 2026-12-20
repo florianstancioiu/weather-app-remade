@@ -12,7 +12,7 @@ const TodaysDetail = ({
   isMetric = true,
 }: TodaysDetailProps) => {
   return (
-    <li className="p-5 bg-neutral-800 border-neutral-600 rounded-xl">
+    <li className="p-5 bg-neutral-800 border-neutral-600 border rounded-xl">
       <p className="text-lg mb-6">{title}</p>
       <p className="text-2xl">
         {value}
