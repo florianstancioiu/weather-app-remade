@@ -23,7 +23,7 @@ const Header = () => {
           <span>Stuff</span>
         </Dropdown>
       </div>
-      <h1 className="text-5xl text-center font-bold font-bricolage-grotesque">
+      <h1 className="text-[52px] text-center font-bold font-bricolage-grotesque">
         How’s the sky looking today?
       </h1>
     </header>
