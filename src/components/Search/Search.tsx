@@ -1,9 +1,18 @@
 import Button from "../Button/Button";
+import MagnifierGlassSvg from "../../images/icon-search.svg?react";
 
 const Search = () => {
   return (
-    <div>
-      <input type="text" name="search" />
+    <div className="mb-8">
+      <div className="relative bg-neutral-800 rounded-2xl mb-3">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search for a place..."
+          className="h-14 rounded-2xl w-full pl-15"
+        />
+        <MagnifierGlassSvg className="absolute top-4.5 left-6 text-neutral-200" />
+      </div>
       <Button title="Search" />
     </div>
   );

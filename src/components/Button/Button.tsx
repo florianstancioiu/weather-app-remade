@@ -4,7 +4,7 @@ export type ButtonProps = {
 
 const Button = ({ title }: ButtonProps) => {
   return (
-    <button className="bg-blue-500 py-4 w-full rounded-xl cursor-pointer">
+    <button className="bg-blue-500 py-4 w-full rounded-xl cursor-pointer font-medium text-xl">
       {title}
     </button>
   );
