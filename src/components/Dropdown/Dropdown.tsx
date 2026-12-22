@@ -8,7 +8,7 @@ export type DropdownProps = {
 const Dropdown = ({ title, children }: DropdownProps) => {
   return (
     <div>
-      <button className="bg-neutral-800 rounded-md p-2.5 flex gap-x-2 items-center cursor-pointer">
+      <button className="bg-neutral-800 rounded-md px-2.5 py-2 flex gap-x-2 items-center cursor-pointer">
         {title}
         <DropdownSvg />
       </button>
