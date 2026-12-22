@@ -3,7 +3,7 @@ import MagnifierGlassSvg from "../../images/icon-search.svg?react";
 
 const Search = () => {
   return (
-    <div className="mb-8 md:max-w-180 md:mx-auto md:flex md:items-center md:gap-x-4">
+    <div className="md:flex md:items-center md:gap-x-4 md:mb-0 lg:max-w-164 lg:mx-auto">
       <div className="relative bg-neutral-800 rounded-2xl mb-3 md:w-full md:mb-0">
         <input
           type="text"

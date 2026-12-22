@@ -1,5 +1,4 @@
 import Header from "./components/Header/Header";
-import Search from "./components/Search/Search";
 import Today from "./components/Today/Today";
 import TodaysDetail from "./components/TodaysDetail/TodaysDetail";
 import DailyItem from "./components/DailyItem/DailyItem";
@@ -10,9 +9,8 @@ const App = () => {
   return (
     <>
       <Header />
-      <div>
-        <main className="px-4">
-          <Search />
+      <div className="lg:flex lg:gap-x-8 lg:items-start lg:max-w-304 lg:mx-auto lg:justify-between lg:mb-20">
+        <main className="px-4 md:max-w-180 md:mx-auto lg:max-w-full lg:mx-0 lg:px-0 lg:w-200">
           <Today
             location="Berlin, Germany"
             day="Tuesday, Aug 5, 2025"
@@ -20,14 +18,14 @@ const App = () => {
             temperature={20}
           />
 
-          <ul className="grid grid-cols-2 gap-4 list-none mb-8 md:max-w-180 md:mx-auto md:grid-cols-4 md:gap-x-5">
+          <ul className="grid grid-cols-2 gap-4 list-none mb-8 md:max-w-180 md:mx-auto md:grid-cols-4 md:gap-x-5 lg:max-w-full">
             <TodaysDetail title="Feels Like" value={18} valueSuffix="°" />
             <TodaysDetail title="Humidity" value={46} valueSuffix="%" />
             <TodaysDetail title="Wind" value={14} valueSuffix=" km/h" />
             <TodaysDetail title="Precipitation" value={0} valueSuffix=" mm" />
           </ul>
 
-          <div className="mb-8 md:max-w-180 md:mx-auto">
+          <div className="mb-8">
             <p className="mb-5 font-semibold text-[20px]">Daily forecast</p>
             <ul className="grid grid-cols-3 gap-4 list-none mb-8 md:grid-cols-7">
               <DailyItem
@@ -76,14 +74,14 @@ const App = () => {
           </div>
         </main>
 
-        <aside className="py-5 px-4 bg-neutral-800 rounded-3xl md:max-w-180 md:mx-auto md:py-6 mb-20">
+        <aside className="py-5 px-4 bg-neutral-800 rounded-3xl md:max-w-180 md:mx-auto md:py-6 mb-20 lg:mb-0 lg:mx-0 lg:w-96">
           <div className="flex justify-between items-center mb-4">
             <p className="font-semibold text-[20px]">Hourly Forecast</p>
             <Dropdown title={<p>Tuesday</p>}>
               <span>Stuff</span>
             </Dropdown>
           </div>
-          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin">
+          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin lg:max-h-148">
             {[...Array(24).keys()].map((item) => (
               <HourlyItem
                 key={item}
