@@ -15,9 +15,6 @@ export type DropdownProps = {
 
 const Dropdown = ({ title, values, onChange }: DropdownProps) => {
   const dropdownId = useId();
-  const onDropdownItemClick = (value: DropdownValue) => {
-    onChange?.(value);
-  };
 
   return (
     <div>
