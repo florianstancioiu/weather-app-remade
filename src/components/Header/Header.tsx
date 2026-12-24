@@ -1,6 +1,6 @@
 import LogoSvg from "../../images/logo-simple.svg?react";
 import UnitsSvg from "../../images/icon-units.svg?react";
-import Dropdown from "../Dropdown/Dropdown";
+import UnitsDropdown from "../UnitsDropdown/UnitsDropdown";
 import Search from "../Search/Search";
 
 const DropdownTitle = () => {
@@ -22,9 +22,7 @@ const Header = () => {
             Weather Now
           </p>
         </div>
-        <Dropdown title={<DropdownTitle />}>
-          <span>Stuff</span>
-        </Dropdown>
+        <UnitsDropdown title={<DropdownTitle />} />
       </div>
       <h1 className="text-[52px] text-center font-bold font-bricolage-grotesque mb-12 md:max-w-120 md:mx-auto md:leading-[120%] lg:max-w-full lg:mb-16">
         How’s the sky looking today?

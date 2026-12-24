@@ -1,11 +1,32 @@
+import { useState } from "react";
 import Header from "./components/Header/Header";
 import Today from "./components/Today/Today";
 import TodaysDetail from "./components/TodaysDetail/TodaysDetail";
 import DailyItem from "./components/DailyItem/DailyItem";
-import Dropdown from "./components/Dropdown/Dropdown";
+import Dropdown, { type DropdownValue } from "./components/Dropdown/Dropdown";
 import HourlyItem from "./components/HourlyItem/HourlyItem";
 
 const App = () => {
+  const [hourlyForecastDropdownValues, setHourlyForecastDropdownValues] =
+    useState([
+      { label: "Monday", value: "monday" },
+      { label: "Tuesday", value: "tuesday" },
+      { label: "Wednesday", value: "wednesday" },
+      { label: "Thursday", value: "thursday", isSelected: true },
+      { label: "Friday", value: "friday" },
+      { label: "Saturday", value: "saturday" },
+      { label: "Sunday", value: "sunday" },
+    ]);
+
+  const onHourlyForecastDropdownChange = (value: DropdownValue) => {
+    setHourlyForecastDropdownValues((previousValues) =>
+      previousValues.map((v) => ({
+        ...v,
+        isSelected: v.value === value.value,
+      })),
+    );
+  };
+
   return (
     <>
       <Header />
@@ -77,9 +98,16 @@ const App = () => {
         <aside className="py-5 px-4 bg-neutral-800 rounded-3xl md:max-w-180 md:mx-auto md:py-6 mb-20 lg:mb-0 lg:mx-0 lg:w-96">
           <div className="flex justify-between items-center mb-4">
             <p className="font-semibold text-[20px]">Hourly Forecast</p>
-            <Dropdown title={<p>Tuesday</p>}>
-              <span>Stuff</span>
-            </Dropdown>
+            <Dropdown
+              title={
+                <p>
+                  {hourlyForecastDropdownValues.find((v) => v.isSelected)
+                    ?.label || "Select a day"}
+                </p>
+              }
+              values={hourlyForecastDropdownValues}
+              onChange={onHourlyForecastDropdownChange}
+            />
           </div>
           <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin lg:max-h-148">
             {[...Array(24).keys()].map((item) => (
