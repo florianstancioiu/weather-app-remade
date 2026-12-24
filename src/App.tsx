@@ -109,7 +109,7 @@ const App = () => {
               onChange={onHourlyForecastDropdownChange}
             />
           </div>
-          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin lg:max-h-148">
+          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin scrollbar-track-neutral-800 scrollbar-thumb-neutral-700 lg:max-h-148">
             {[...Array(24).keys()].map((item) => (
               <HourlyItem
                 key={item}
