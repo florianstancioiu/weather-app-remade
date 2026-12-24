@@ -6,5 +6,6 @@
 | December 20th | 1.5 hours  | I worked on the mobile version          |
 | December 21st | 1 hour     | Further work on the mobile version      |
 | December 22nd | 1.5 hours  | Worked on the tablet & desktop versions |
+| December 24th | 2 hours    | Worked on the dropdown component        |
 
-Total time spent working: **5 hours**
+Total time spent working: **7 hours**
