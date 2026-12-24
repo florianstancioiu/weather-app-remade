@@ -9,8 +9,8 @@ export type DropdownValue = {
 export type DropdownProps = {
   title: React.ReactNode;
   values: DropdownValue[];
-  selectedValue?: DropdownValue["value"];
-  onChange?: (value: DropdownValue) => void;
+  selectedValue: DropdownValue["value"] | undefined;
+  onChange: (value: DropdownValue) => void;
 };
 
 const Dropdown = ({
