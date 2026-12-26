@@ -24,3 +24,7 @@
   position-anchor: --units-trigger;
   position-area: bottom span-left;
 }
+
+.units-dropdown {
+  anchor-scope: --units-trigger;
+}

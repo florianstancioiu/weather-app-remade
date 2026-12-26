@@ -29,7 +29,7 @@ const Dropdown = ({ title, values, onChange }: DropdownProps) => {
       <ul
         id={dropdownId}
         popover="auto"
-        className="dropdown-menu bg-neutral-800 rounded-md list-none p-2 [&:popover-open]:flex [&:popover-open]:flex-col w-54 gap-y-1 border border-neutral-600"
+        className="dropdown-menu mt-3 bg-neutral-800 rounded-md list-none p-2 [&:popover-open]:flex [&:popover-open]:flex-col w-54 gap-y-1 border border-neutral-600"
       >
         {values.map((value) => {
           const selectedClass = value.isSelected ? "bg-neutral-700" : "";
