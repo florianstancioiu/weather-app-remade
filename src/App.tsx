@@ -6,25 +6,23 @@ import DailyItem from "./components/DailyItem/DailyItem";
 import Dropdown, { type DropdownValue } from "./components/Dropdown/Dropdown";
 import HourlyItem from "./components/HourlyItem/HourlyItem";
 
-const App = () => {
-  const [hourlyForecastDropdownValues, setHourlyForecastDropdownValues] =
-    useState([
-      { label: "Monday", value: "monday" },
-      { label: "Tuesday", value: "tuesday" },
-      { label: "Wednesday", value: "wednesday" },
-      { label: "Thursday", value: "thursday", isSelected: true },
-      { label: "Friday", value: "friday" },
-      { label: "Saturday", value: "saturday" },
-      { label: "Sunday", value: "sunday" },
-    ]);
+const hourlyForecastDropdownValues: DropdownValue[] = [
+  { label: "Monday", value: "monday" },
+  { label: "Tuesday", value: "tuesday" },
+  { label: "Wednesday", value: "wednesday" },
+  { label: "Thursday", value: "thursday" },
+  { label: "Friday", value: "friday" },
+  { label: "Saturday", value: "saturday" },
+  { label: "Sunday", value: "sunday" },
+];
 
-  const onHourlyForecastDropdownChange = (value: DropdownValue) => {
-    setHourlyForecastDropdownValues((previousValues) =>
-      previousValues.map((v) => ({
-        ...v,
-        isSelected: v.value === value.value,
-      })),
-    );
+const App = () => {
+  const [hourlyDropdownValue, setHourlyDropdownValue] = useState<
+    DropdownValue["value"]
+  >(hourlyForecastDropdownValues[0].value);
+
+  const onHourlyForecastDropdownChange = (selectedValue: DropdownValue) => {
+    setHourlyDropdownValue(selectedValue.value);
   };
 
   return (
@@ -101,15 +99,17 @@ const App = () => {
             <Dropdown
               title={
                 <p>
-                  {hourlyForecastDropdownValues.find((v) => v.isSelected)
-                    ?.label || "Select a day"}
+                  {hourlyForecastDropdownValues.find(
+                    (v) => v.value === hourlyDropdownValue,
+                  )?.label || "Select a day"}
                 </p>
               }
+              selectedValue={hourlyDropdownValue}
               values={hourlyForecastDropdownValues}
               onChange={onHourlyForecastDropdownChange}
             />
           </div>
-          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin lg:max-h-148">
+          <ul className="list-none max-h-171 overflow-y-scroll scrollbar-thin scrollbar-track-neutral-800 scrollbar-thumb-neutral-700 lg:max-h-148">
             {[...Array(24).keys()].map((item) => (
               <HourlyItem
                 key={item}
