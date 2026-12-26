@@ -18,10 +18,6 @@ const hourlyForecastDropdownValues: DropdownValue[] = [
 ];
 
 const App = () => {
-  const { searchKeyword, setSearchKeyword, searchQuery } = useWeatherContext();
-
-  console.log(searchKeyword, searchQuery);
-
   const [hourlyDropdownValue, setHourlyDropdownValue] = useState<
     DropdownValue["value"]
   >(hourlyForecastDropdownValues[0].value);
