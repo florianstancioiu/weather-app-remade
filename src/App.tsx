@@ -5,6 +5,7 @@ import TodaysDetail from "./components/TodaysDetail/TodaysDetail";
 import DailyItem from "./components/DailyItem/DailyItem";
 import Dropdown, { type DropdownValue } from "./components/Dropdown/Dropdown";
 import HourlyItem from "./components/HourlyItem/HourlyItem";
+import { useWeatherContext } from "./hooks/useWeatherContext";
 
 const hourlyForecastDropdownValues: DropdownValue[] = [
   { label: "Monday", value: "monday" },
@@ -17,6 +18,10 @@ const hourlyForecastDropdownValues: DropdownValue[] = [
 ];
 
 const App = () => {
+  const { searchKeyword, setSearchKeyword, searchQuery } = useWeatherContext();
+
+  console.log(searchKeyword, searchQuery);
+
   const [hourlyDropdownValue, setHourlyDropdownValue] = useState<
     DropdownValue["value"]
   >(hourlyForecastDropdownValues[0].value);
