@@ -4,6 +4,7 @@ export type PlaceResult = {
   country_code: string;
   latitude: number;
   longitude: number;
+  country: string;
 };
 
 export type PlacesResponse = {

@@ -5,6 +5,7 @@ import TodaysDetail from "./components/TodaysDetail/TodaysDetail";
 import DailyItem from "./components/DailyItem/DailyItem";
 import Dropdown, { type DropdownValue } from "./components/Dropdown/Dropdown";
 import HourlyItem from "./components/HourlyItem/HourlyItem";
+import { formatDate } from "./utils/date";
 import { useWeatherContext } from "./hooks/useWeatherContext";
 
 const hourlyForecastDropdownValues: DropdownValue[] = [
@@ -29,9 +30,6 @@ const App = () => {
     setHourlyDropdownValue(selectedValue.value);
   };
 
-  console.log(error);
-  console.log(isPending);
-
   return (
     <>
       <Header />
@@ -41,17 +39,17 @@ const App = () => {
             <>
               <Today
                 location={
-                  `${place?.name}, ${place?.country_code}` || "Berlin, Germany"
+                  `${place?.name}, ${place?.country}` || "Berlin, Germany"
                 }
-                day={current?.time || "Monday, 1 January"}
+                day={formatDate(current?.time ?? new Date())}
                 weatherType="sunny"
-                temperature={current?.temperature_2m || 20}
+                temperature={Math.round(current?.temperature_2m || 20)}
               />
 
               <ul className="grid grid-cols-2 gap-4 list-none mb-8 md:max-w-180 md:mx-auto md:grid-cols-4 md:gap-x-5 lg:max-w-full">
                 <TodaysDetail
                   title="Feels Like"
-                  value={current?.apparent_temperature || 18}
+                  value={Math.round(current?.apparent_temperature || 18)}
                   valueSuffix="°"
                 />
                 <TodaysDetail
