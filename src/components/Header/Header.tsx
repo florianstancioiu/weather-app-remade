@@ -2,9 +2,13 @@ import { useState } from "react";
 import LogoSvg from "../../images/logo-simple.svg?react";
 import UnitsDropdown from "../UnitsDropdown/UnitsDropdown";
 import Search from "../Search/Search";
+import { useWeatherContext } from "../../hooks/useWeatherContext";
 
 const Header = () => {
+  const { setPlace, place } = useWeatherContext();
   const [isMetric, setIsMetric] = useState(true);
+
+  console.log(place);
 
   return (
     <header className="p-4 pb-0 mb-8 md:max-w-180 md:mx-auto lg:max-w-304 lg:px-0">
@@ -20,7 +24,7 @@ const Header = () => {
       <h1 className="text-[52px] text-center font-bold font-bricolage-grotesque mb-12 md:max-w-120 md:mx-auto md:leading-[120%] lg:max-w-full lg:mb-16">
         How’s the sky looking today?
       </h1>
-      <Search />
+      <Search onPlaceSelect={setPlace} />
     </header>
   );
 };

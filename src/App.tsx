@@ -5,6 +5,8 @@ import TodaysDetail from "./components/TodaysDetail/TodaysDetail";
 import DailyItem from "./components/DailyItem/DailyItem";
 import Dropdown, { type DropdownValue } from "./components/Dropdown/Dropdown";
 import HourlyItem from "./components/HourlyItem/HourlyItem";
+import { formatDate } from "./utils/date";
+import { useWeatherContext } from "./hooks/useWeatherContext";
 
 const hourlyForecastDropdownValues: DropdownValue[] = [
   { label: "Monday", value: "monday" },
@@ -17,6 +19,9 @@ const hourlyForecastDropdownValues: DropdownValue[] = [
 ];
 
 const App = () => {
+  const { weatherQuery, place } = useWeatherContext();
+  const { isPending, error, data } = weatherQuery;
+  const { current } = data ?? {};
   const [hourlyDropdownValue, setHourlyDropdownValue] = useState<
     DropdownValue["value"]
   >(hourlyForecastDropdownValues[0].value);
@@ -30,19 +35,41 @@ const App = () => {
       <Header />
       <div className="lg:flex lg:gap-x-8 lg:items-start lg:max-w-304 lg:mx-auto lg:justify-between lg:mb-20">
         <main className="px-4 md:max-w-180 md:mx-auto lg:max-w-full lg:mx-0 lg:px-0 lg:w-200">
-          <Today
-            location="Berlin, Germany"
-            day="Tuesday, Aug 5, 2025"
-            weatherType="sunny"
-            temperature={20}
-          />
+          {!isPending && !error && (
+            <>
+              <Today
+                location={
+                  `${place?.name}, ${place?.country}` || "Berlin, Germany"
+                }
+                day={formatDate(current?.time ?? new Date())}
+                weatherType="sunny"
+                temperature={Math.round(current?.temperature_2m || 20)}
+              />
 
-          <ul className="grid grid-cols-2 gap-4 list-none mb-8 md:max-w-180 md:mx-auto md:grid-cols-4 md:gap-x-5 lg:max-w-full">
-            <TodaysDetail title="Feels Like" value={18} valueSuffix="°" />
-            <TodaysDetail title="Humidity" value={46} valueSuffix="%" />
-            <TodaysDetail title="Wind" value={14} valueSuffix=" km/h" />
-            <TodaysDetail title="Precipitation" value={0} valueSuffix=" mm" />
-          </ul>
+              <ul className="grid grid-cols-2 gap-4 list-none mb-8 md:max-w-180 md:mx-auto md:grid-cols-4 md:gap-x-5 lg:max-w-full">
+                <TodaysDetail
+                  title="Feels Like"
+                  value={Math.round(current?.apparent_temperature || 18)}
+                  valueSuffix="°"
+                />
+                <TodaysDetail
+                  title="Humidity"
+                  value={current?.relative_humidity_2m || 46}
+                  valueSuffix="%"
+                />
+                <TodaysDetail
+                  title="Wind"
+                  value={current?.wind_speed_10m || 14}
+                  valueSuffix=" km/h"
+                />
+                <TodaysDetail
+                  title="Precipitation"
+                  value={current?.precipitation || 0}
+                  valueSuffix=" mm"
+                />
+              </ul>
+            </>
+          )}
 
           <div className="mb-8">
             <p className="mb-5 font-semibold text-[20px]">Daily forecast</p>
